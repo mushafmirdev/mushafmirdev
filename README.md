@@ -38,3 +38,9 @@ I build with Generative AI: RAG pipelines, AI agents and machine learning.
   <img height="165" src="https://github-stats-extended.vercel.app/api?username=mushafmirdev&show_icons=true&theme=tokyonight&hide_border=true" alt="GitHub stats" />
   <img height="165" src="https://github-stats-extended.vercel.app/api/top-langs/?username=mushafmirdev&layout=compact&theme=tokyonight&hide_border=true" alt="Top languages" />
 </p>
+
+## Contribution snake
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/mushafmirdev/mushafmirdev/output/snake-dark.svg" alt="Contribution snake" />
+</p>
