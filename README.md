@@ -19,8 +19,6 @@ I build with Generative AI: RAG pipelines, AI agents and machine learning.
 | --- | --- | --- |
 | [AI-Based HR System](https://github.com/mushafmirdev/ai-hr-system) | Resume parsing, candidate screening and retention analytics | Python, ML |
 | [University Chatbot](https://github.com/mushafmirdev/university-chatbot) | Answers student questions on admissions, fees and courses | Python, NLP, TensorFlow |
-| [Smart Robot](https://github.com/mushafmirdev/smart-robot-dld) | Fire detection, autonomous navigation and IoT monitoring | Arduino, C++ |
-| [Chill & Wear](https://github.com/mushafmirdev/chill-and-wear) | Dry fruit and snack e-commerce store | React, Firebase |
 
 ## Tech stack
 
