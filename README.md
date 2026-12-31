@@ -19,6 +19,7 @@ I build with Generative AI: RAG pipelines, AI agents and machine learning.
 | --- | --- | --- |
 | [AI-Based HR System](https://github.com/mushafmirdev/ai-hr-system) | Resume parsing, candidate screening and retention analytics | Python, ML |
 | [University Chatbot](https://github.com/mushafmirdev/university-chatbot) | Answers student questions on admissions, fees and courses | Python, NLP, TensorFlow |
+| [Score/Match winner Predictor](https://github.com/mushafmirdev/PSL-Score-Predictor) | Predicts PSL scores on the based of different features i.e playing teams, venue, etc |
 
 ## Tech stack
 
