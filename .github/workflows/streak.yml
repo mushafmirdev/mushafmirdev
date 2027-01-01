@@ -53,30 +53,58 @@ jobs:
 
           dates = sorted(days)
           total = sum(days.values())
-          longest = run = 0
+
+          def longer(a, b):
+              return b if len(b) > len(a) else a
+
+          best, run = [], []
           for date in dates:
-              run = run + 1 if days[date] else 0
-              longest = max(longest, run)
+              run = run + [date] if days[date] else []
+              best = longer(best, run)
+          active = [d for d in dates if days[d]]
           # an empty today does not break the streak yet
           if dates and dates[-1] == today and not days[today]:
               dates.pop()
-          current = 0
+          now = []
           for date in reversed(dates):
               if not days[date]:
                   break
-              current += 1
+              now.insert(0, date)
+          current, longest = len(now), len(best)
 
-          def column(x, value, label, color):
-              return (f'<text x="{x}" y="80" font-size="34" font-weight="700" fill="{color}">{value}</text>'
-                      f'<text x="{x}" y="115" font-size="14" fill="#38bdae">{label}</text>')
+          def nice(d):
+              x = datetime.fromisoformat(d)
+              year = "" if d[:4] == today[:4] else f", {x.year}"
+              return f"{x:%b} {x.day}{year}"
 
-          svg = ('<svg xmlns="http://www.w3.org/2000/svg" width="495" height="165" viewBox="0 0 495 165" '
+          def span(ds):
+              if not ds:
+                  return nice(today)
+              return nice(ds[0]) if len(ds) == 1 else f"{nice(ds[0])} - {nice(ds[-1])}"
+
+          def text(x, y, size, color, value, weight=400):
+              return f'<text x="{x}" y="{y}" font-size="{size}" font-weight="{weight}" fill="{color}">{value}</text>'
+
+          def side(x, value, label, dates_text):
+              return (text(x, 80, 28, "#70a5fd", value, 700)
+                      + text(x, 116, 14, "#70a5fd", label)
+                      + text(x, 146, 12, "#38bdae", dates_text))
+
+          since = f"{nice(active[0])} - Present" if active else "No contributions yet"
+          svg = ('<svg xmlns="http://www.w3.org/2000/svg" width="495" height="195" viewBox="0 0 495 195" '
                  'font-family="Segoe UI, Ubuntu, sans-serif" text-anchor="middle">'
-                 '<rect width="495" height="165" rx="6" fill="#1a1b27"/>'
-                 + column(82, total, "Total contributions", "#70a5fd")
-                 + column(247, current, "Current streak", "#bf91f3")
-                 + column(412, longest, "Longest streak", "#70a5fd")
-                 + f'<text x="247" y="148" font-size="11" fill="#a9b1d6">Updated {today}</text></svg>')
+                 '<rect width="495" height="195" rx="4.5" fill="#1a1b27"/>'
+                 '<path d="M165 28V170M330 28V170" stroke="#e4e2e2"/>'
+                 + side(82.5, total, "Total Contributions", since)
+                 + side(412.5, longest, "Longest Streak", span(best))
+                 + '<circle cx="247.5" cy="71" r="40" fill="none" stroke="#70a5fd" stroke-width="5"/>'
+                 '<ellipse cx="247.5" cy="31" rx="13" ry="16" fill="#1a1b27"/>'
+                 '<path transform="translate(247.5 19)" fill="#bf91f3" d="M1 0C2 6 10 10 10 18C10 24 6 28 0 28'
+                 'C-6 28-10 24-10 18C-10 14-8 11-5 9C-5 13-3 15-1 15C-3 9-2 4 1 0Z"/>'
+                 + text(247.5, 81, 28, "#bf91f3", current, 700)
+                 + text(247.5, 140, 14, "#bf91f3", "Current Streak", 700)
+                 + text(247.5, 166, 12, "#38bdae", span(now))
+                 + '</svg>')
           with open("dist/streak.svg", "w") as out:
               out.write(svg)
           print("total", total, "current", current, "longest", longest)
