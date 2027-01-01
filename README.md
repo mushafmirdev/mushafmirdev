@@ -30,7 +30,7 @@ I build with Generative AI: RAG pipelines, AI agents and machine learning.
 ## GitHub stats
 
 <p align="center">
-  <img src="https://streak-stats.demolab.com/?user=mushafmirdev&theme=tokyonight&hide_border=true" alt="GitHub streak" />
+  <img src="https://streak-stats.demolab.com/?user=mushafmirdev&theme=tokyonight&hide_border=true&v=3" alt="GitHub streak" />
 </p>
 
 <p align="center">
